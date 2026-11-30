@@ -64,7 +64,7 @@ export const arrayCallbackReturn = defineRule(() => ({
   },
 }));
 
-export function test() {
+export const test = () =>
   ruleTester({
     ruleFn: arrayCallbackReturn,
     valid: [
@@ -96,4 +96,3 @@ export function test() {
       },
     ],
   });
-}

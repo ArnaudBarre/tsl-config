@@ -1,6 +1,6 @@
 {
   "name": "@arnaud-barre/tsl-config",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "TS-React focused tsl configuration",
   "license": "MIT",
@@ -10,17 +10,21 @@
     "postinstall": "bun run build",
     "test": "node scripts/tests.ts",
     "build": "node scripts/bundle.ts && publint dist",
-    "tsc": "tsl",
+    "tsl": "tsl",
+    "lint": "oxlint --type-aware --type-check",
     "format": "oxfmt",
-    "check": "bun run build && bun tsc && bun format --check && bun run test",
+    "check": "bun run build && bun lint && bun tsl && bun format --check && bun run test",
     "release": "bun run check && cd dist && bun publish"
   },
   "devDependencies": {
+    "@arnaud-barre/oxlint-config": "^1.1.0",
     "@types/node": "^24.12.2",
     "@types/react": "^19.3.3",
     "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
     "publint": "^0.3.25",
-    "tsdown": "^0.23.7"
+    "tsdown": "^0.23.7",
+    "tsrs": "^7.1.0-beta.tsrs5"
   },
   "peerDependencies": {
     "tsl": "^1.0.30",

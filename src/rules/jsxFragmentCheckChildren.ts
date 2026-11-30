@@ -37,8 +37,8 @@ export const jsxFragmentCheckChildren = defineRule(() => ({
 // For some reason I don't yet understand, caching the type leads
 // to false positives in the editor, but caching the symbol works
 // Maybe not needed anymore with getExportsOfModule
-const weekMap: WeakMap<Program, Symbol> = new WeakMap();
-function getReactNodeSymbol(program: Program) {
+const weekMap = new WeakMap<Program, Symbol>();
+const getReactNodeSymbol = (program: Program) => {
   if (weekMap.has(program)) return weekMap.get(program);
 
   const reactSourceFile = (program.getSourceFiles() as unknown as AST.SourceFile[]).find((sf) =>
@@ -52,9 +52,9 @@ function getReactNodeSymbol(program: Program) {
   if (!symbol) return;
   weekMap.set(program, symbol);
   return symbol;
-}
+};
 
-export function test() {
+export const test = () =>
   ruleTester({
     ruleFn: jsxFragmentCheckChildren,
     valid: [
@@ -80,4 +80,3 @@ export function test() {
       },
     ],
   });
-}

@@ -21,22 +21,13 @@ export const jsxNoNumberTruthiness = defineRule(() => ({
   },
 }));
 
-export function test() {
+export const test = () =>
   ruleTester({
     ruleFn: jsxNoNumberTruthiness,
     valid: [
-      {
-        tsx: true,
-        code: "const loading: boolean; <>{loading && 'Ok'}</>",
-      },
-      {
-        tsx: true,
-        code: "const loading: boolean | undefined; <>{loading && 'Ok'}</>",
-      },
-      {
-        tsx: true,
-        code: "const list: string[]; <>{list.length > 0 && 'Ok'}</>",
-      },
+      { tsx: true, code: "const loading: boolean; <>{loading && 'Ok'}</>" },
+      { tsx: true, code: "const loading: boolean | undefined; <>{loading && 'Ok'}</>" },
+      { tsx: true, code: "const list: string[]; <>{list.length > 0 && 'Ok'}</>" },
     ],
     invalid: [
       {
@@ -51,4 +42,3 @@ export function test() {
       },
     ],
   });
-}

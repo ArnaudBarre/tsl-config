@@ -160,7 +160,7 @@ export const jsxKey = defineRule(() => {
   };
 });
 
-export function test() {
+export const test = () =>
   ruleTester({
     ruleFn: jsxKey,
     valid: [
@@ -257,4 +257,3 @@ export function test() {
       },
     ],
   });
-}

@@ -6,16 +6,20 @@ To be used with https://npmx.dev/package/@arnaud-barre/oxlint-config
 ## Install
 
 ```sh
-bun add -D tsl @arnaud-barre/tsl-config
+bun add -D tsl @arnaud-barre/tsl-config typescript@6
 ```
 
 ```js
 // tsl.config.ts
-import { allRules } from "@arnaud-barre/tsl-config";
-import { defineConfig } from "tsl";
+import { arnaudBarre } from "@arnaud-barre/tsl-config";
+import { core, defineConfig } from "tsl";
 
 export default defineConfig({
-  rules: [...allRules],
+  rules: [
+    ...arnaudBarre.all(),
+    // oxlint has issues: https://github.com/oxc-project/oxc/issues/30588
+    core.preferOptionalChain(),
+  ],
 });
 ```
 
@@ -42,3 +46,4 @@ export default defineConfig({
 - jsxFragmentCheckChildren: Validates that JSX shorthand fragment children match ReactNode type to workaround https://github.com/microsoft/TypeScript/issues/62358
 - jsxKey: Validate JSX has key prop when in array or iterator
 - jsxNoNumberTruthiness: Disallow `list.length && ...` in JSX
+- noComputedPropertiesWithUnionType: Disallow `{ [key]: value }` when `key` is a union, which TS widens to an index signature that's assignable to types the object doesn't satisfy. Use `data[key] = value` instead
