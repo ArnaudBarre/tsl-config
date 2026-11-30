@@ -41,16 +41,14 @@ const weekMap: WeakMap<Program, Symbol> = new WeakMap();
 function getReactNodeSymbol(program: Program) {
   if (weekMap.has(program)) return weekMap.get(program);
 
-  const reactSourceFile = (
-    program.getSourceFiles() as unknown as AST.SourceFile[]
-  ).find((sf) => sf.fileName.includes("@types/react/index.d.ts"));
+  const reactSourceFile = (program.getSourceFiles() as unknown as AST.SourceFile[]).find((sf) =>
+    sf.fileName.includes("@types/react/index.d.ts"),
+  );
   if (!reactSourceFile) return;
   const checker = program.getTypeChecker();
   const modSymbol = checker.getSymbolAtLocation(reactSourceFile);
   if (!modSymbol) return;
-  const symbol = checker
-    .getExportsOfModule(modSymbol)
-    .find((e) => e.getName() === "ReactNode");
+  const symbol = checker.getExportsOfModule(modSymbol).find((e) => e.getName() === "ReactNode");
   if (!symbol) return;
   weekMap.set(program, symbol);
   return symbol;

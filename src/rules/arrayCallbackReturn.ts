@@ -7,9 +7,7 @@ const base =
 
 const messages = {
   shouldBeBoolean: base + " Update the code to return a boolean value.",
-  flatMap:
-    base
-    + " If this is intentional, update the code to return an array of a single value.",
+  flatMap: base + " If this is intentional, update the code to return an array of a single value.",
   addTypeAnnotation:
     base
     + " If this is intentional, add an explicit type to the function or use a disable comment.",
@@ -40,10 +38,7 @@ export const arrayCallbackReturn = defineRule(() => ({
         && node.parent.arguments.length >= 1
       ) {
         const callback = node.parent.arguments[0];
-        if (
-          callback.kind === SyntaxKind.ArrowFunction
-          && callback.body.kind !== SyntaxKind.Block
-        ) {
+        if (callback.kind === SyntaxKind.ArrowFunction && callback.body.kind !== SyntaxKind.Block) {
           return;
         }
         const functionType = context.checker.getTypeAtLocation(callback);
@@ -55,14 +50,10 @@ export const arrayCallbackReturn = defineRule(() => ({
           /* eslint-disable no-bitwise */
           if (
             (type.flags & TypeFlags.Undefined) !== 0
-            || (type.isUnion()
-              && type.types.some((t) => (t.flags & TypeFlags.Undefined) !== 0))
+            || (type.isUnion() && type.types.some((t) => (t.flags & TypeFlags.Undefined) !== 0))
           ) {
             const messageId = methodsRecords[node.name.text];
-            if (
-              messageId === "addTypeAnnotation"
-              && node.parent.typeArguments
-            ) {
+            if (messageId === "addTypeAnnotation" && node.parent.typeArguments) {
               return;
             }
             context.report({ node: node.name, message: messages[messageId] });

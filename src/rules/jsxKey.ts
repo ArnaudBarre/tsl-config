@@ -18,17 +18,10 @@ export const jsxKey = defineRule(() => {
       node: node.openingFragment,
     });
   };
-  const checkElement = (
-    node: AST.JsxElement | AST.JsxSelfClosingElement,
-    context: Context,
-  ) => {
-    const openingElement =
-      node.kind === SyntaxKind.JsxElement ? node.openingElement : node;
+  const checkElement = (node: AST.JsxElement | AST.JsxSelfClosingElement, context: Context) => {
+    const openingElement = node.kind === SyntaxKind.JsxElement ? node.openingElement : node;
     let keyAttr: { index: number; node: AST.JsxAttribute } | undefined;
-    for (const [
-      index,
-      attr,
-    ] of openingElement.attributes.properties.entries()) {
+    for (const [index, attr] of openingElement.attributes.properties.entries()) {
       if (
         attr.kind === SyntaxKind.JsxAttribute
         && attr.name.kind === SyntaxKind.Identifier
@@ -84,8 +77,7 @@ export const jsxKey = defineRule(() => {
   const checkStatement = (node: AST.Statement, context: Context) => {
     switch (node.kind) {
       case SyntaxKind.Block:
-        for (const statement of node.statements)
-          checkStatement(statement, context);
+        for (const statement of node.statements) checkStatement(statement, context);
         break;
       case SyntaxKind.ReturnStatement:
         if (node.expression) checkExpression(node.expression, context);
@@ -143,8 +135,7 @@ export const jsxKey = defineRule(() => {
         if (
           node.expression.kind === SyntaxKind.PropertyAccessExpression
           && node.expression.name.kind === SyntaxKind.Identifier
-          && (node.expression.name.text === "map"
-            || node.expression.name.text === "mapNotNull")
+          && (node.expression.name.text === "map" || node.expression.name.text === "mapNotNull")
         ) {
           const firstArg = node.arguments.at(0);
           if (firstArg?.kind !== SyntaxKind.ArrowFunction) return;
@@ -159,11 +150,7 @@ export const jsxKey = defineRule(() => {
       VariableDeclaration(context, node) {
         if (node.initializer?.kind !== SyntaxKind.ArrowFunction) return;
         if (node.name.kind !== SyntaxKind.Identifier) return;
-        checkIfReactComponentWithKeyInProps(
-          node.name,
-          node.initializer,
-          context,
-        );
+        checkIfReactComponentWithKeyInProps(node.name, node.initializer, context);
       },
       FunctionDeclaration(context, node) {
         if (!node.name) return;
@@ -245,10 +232,7 @@ export function test() {
       {
         tsx: true,
         code: "[{ key: 1, foo: 2 }].map(el => <Bar {...el} />)",
-        errors: [
-          { message: messages.keySpread },
-          { message: messages.missingKey },
-        ],
+        errors: [{ message: messages.keySpread }, { message: messages.missingKey }],
       },
       {
         tsx: true,
