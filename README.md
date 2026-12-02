@@ -47,4 +47,5 @@ export default defineConfig({
 - jsxKey: Validate JSX has key prop when in array or iterator
 - jsxNoNumberTruthiness: Disallow `list.length && ...` in JSX
 - noComputedPropertiesWithUnionType: Disallow `{ [key]: value }` when `key` is a union, which TS widens to an index signature that's assignable to types the object doesn't satisfy. Use `data[key] = value` instead. [Feature request on oxlint](https://github.com/oxc-project/oxc/issues/30593)
+- noContextualAnyParam: Disallow callback parameters typed `any` by their context (ex: `.map((item) => ...)` on an `any[]`), which `noImplicitAny` doesn't report. Write `: any` to make it explicit
 - noUselessNullishCoalescing: Catch `?? null` when the left side can't be `undefined` and `?? undefined` when it can't be `null`. [Feature request on oxlint](https://github.com/oxc-project/oxc/issues/30698)

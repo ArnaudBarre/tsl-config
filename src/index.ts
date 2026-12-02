@@ -4,6 +4,7 @@ import { jsxFragmentCheckChildren } from "./rules/jsxFragmentCheckChildren.ts";
 import { jsxKey } from "./rules/jsxKey.ts";
 import { jsxNoNumberTruthiness } from "./rules/jsxNoNumberTruthiness.ts";
 import { noComputedPropertiesWithUnionType } from "./rules/noComputedPropertiesWithUnionType.ts";
+import { noContextualAnyParam } from "./rules/noContextualAnyParam.ts";
 import { noUselessNullishCoalescing } from "./rules/noUselessNullishCoalescing.ts";
 
 export const arnaudBarre = createRulesSet({
@@ -12,5 +13,6 @@ export const arnaudBarre = createRulesSet({
   jsxKey,
   jsxNoNumberTruthiness,
   noComputedPropertiesWithUnionType,
+  noContextualAnyParam,
   noUselessNullishCoalescing,
 });
