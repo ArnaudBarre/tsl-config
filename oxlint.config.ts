@@ -9,5 +9,11 @@ export default defineConfig({
     reportUnusedDisableDirectives: "warn",
   },
   ignorePatterns: ["/dist/"],
+  rules: {
+    "typescript/no-floating-promises": [
+      "warn",
+      { allowForKnownSafeCalls: [{ from: "package", package: "node:test", name: "test" }] },
+    ],
+  },
   overrides: [{ files: ["*.config.ts"], rules: { "import/no-default-export": "off" } }],
 });

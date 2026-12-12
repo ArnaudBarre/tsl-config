@@ -1,6 +1,6 @@
 {
   "name": "@arnaud-barre/tsl-config",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "private": true,
   "description": "TS-React focused tsl configuration",
   "license": "MIT",
@@ -8,7 +8,7 @@
   "type": "module",
   "scripts": {
     "postinstall": "bun run build",
-    "test": "node scripts/tests.ts",
+    "test": "node --test",
     "build": "node scripts/bundle.ts && publint dist",
     "tsl": "tsl",
     "lint": "oxlint --type-aware --type-check",

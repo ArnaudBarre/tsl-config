@@ -1,8 +1,8 @@
 import { defineRule } from "tsl";
-import { ruleTester } from "tsl/ruleTester";
 import { SyntaxKind, TypeFlags } from "typescript";
 
-const message = "Computed properties with union types are unsafe. Do `data[key] = value` instead";
+export const message =
+  "Computed properties with union types are unsafe. Do `data[key] = value` instead";
 
 // TS widens `{ [key]: value }` to an index signature when `key` is a union,
 // so the object is assignable to types it doesn't satisfy:
@@ -19,29 +19,3 @@ export const noComputedPropertiesWithUnionType = defineRule(() => ({
     },
   },
 }));
-
-export const test = () =>
-  ruleTester({
-    ruleFn: noComputedPropertiesWithUnionType,
-    valid: [
-      'const key: "a"; ({ [key]: 1 });',
-      "const key: string; ({ [key]: 1 });",
-      "const key: number; ({ [key]: 1 });",
-      'const key: "a" | "b"; const data: Record<string, number> = {}; data[key] = 1;',
-      "const sym: unique symbol; type T = { [sym]: string };",
-    ],
-    invalid: [
-      {
-        code: 'const key: "a" | "b"; ({ [key]: 1 });',
-        error: message,
-      },
-      {
-        code: "enum E { A, B } const key: E; ({ [key]: 1 });",
-        error: message,
-      },
-      {
-        code: 'const key: "a" | "b"; ({ [key]() {} });',
-        error: message,
-      },
-    ],
-  });

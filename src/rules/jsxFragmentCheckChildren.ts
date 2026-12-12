@@ -1,8 +1,7 @@
 import { type AST, defineRule } from "tsl";
-import { ruleTester } from "tsl/ruleTester";
 import { JsxEmit, type Program, type Symbol, SyntaxKind } from "typescript";
 
-const message =
+export const message =
   "Children doesn't match ReactNode type. See https://github.com/microsoft/TypeScript/issues/62358";
 
 export const jsxFragmentCheckChildren = defineRule(() => ({
@@ -53,30 +52,3 @@ const getReactNodeSymbol = (program: Program) => {
   weekMap.set(program, symbol);
   return symbol;
 };
-
-export const test = () =>
-  ruleTester({
-    ruleFn: jsxFragmentCheckChildren,
-    valid: [
-      {
-        tsx: true,
-        code: "const loading: boolean | undefined; <>{loading && 'Ok'}</>",
-      },
-      {
-        tsx: true,
-        code: "const list = [1, '2', false]; <>{list}</>",
-      },
-    ],
-    invalid: [
-      {
-        tsx: true,
-        code: "const obj = { foo: 'bar' }; <>{obj}</>",
-        error: message,
-      },
-      {
-        tsx: true,
-        code: "const array = [{ foo: 'bar' }]; <>{array}</>",
-        error: message,
-      },
-    ],
-  });

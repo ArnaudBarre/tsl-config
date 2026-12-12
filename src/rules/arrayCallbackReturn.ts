@@ -1,11 +1,10 @@
 import { defineRule } from "tsl";
-import { ruleTester } from "tsl/ruleTester";
 import { SyntaxKind, TypeFlags } from "typescript";
 
 const base =
   "Found undefined in the return type of this callback. It could come from a missing return statement.";
 
-const messages = {
+export const messages = {
   shouldBeBoolean: base + " Update the code to return a boolean value.",
   flatMap: base + " If this is intentional, update the code to return an array of a single value.",
   addTypeAnnotation:
@@ -63,36 +62,3 @@ export const arrayCallbackReturn = defineRule(() => ({
     },
   },
 }));
-
-export const test = () =>
-  ruleTester({
-    ruleFn: arrayCallbackReturn,
-    valid: [
-      "[0, 1, undefined].map((x) => x)",
-      "[0, 1, 2].every((x) => { return x > 0 })",
-      "[0, 1, 2, undefined].flatMap((x) => { return typeof x === 'number' ? x : [x] })",
-      "[0, 1, 2, undefined].map<number | undefined>((x) => { return x })",
-    ],
-    invalid: [
-      {
-        code: `[0, 1, 2].map((x) => { 
-  switch (x) {
-    case 0:
-      return 'zero';
-    case 1:
-      return 'one';
-  }
-})
-      `,
-        error: messages.addTypeAnnotation,
-      },
-      {
-        code: "[0, 1, 2, undefined].some((x) => { return x })",
-        error: messages.shouldBeBoolean,
-      },
-      {
-        code: "[{ a: [1] }, { a: [2] }, { a: undefined }].flatMap((x) => { return x.a })",
-        error: messages.flatMap,
-      },
-    ],
-  });
