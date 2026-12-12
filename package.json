@@ -24,10 +24,11 @@
     "oxlint": "^1.95.0",
     "publint": "^0.3.25",
     "tsdown": "^0.23.7",
+    "tsl": "^1.1.0",
     "tsrs": "^7.1.0-beta.tsrs5"
   },
   "peerDependencies": {
-    "tsl": "^1.0.30",
+    "tsl": "^1.1.0",
     "typescript": "~6.0"
   }
 }
